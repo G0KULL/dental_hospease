@@ -1,36 +1,169 @@
-import { Link } from "react-router-dom";
-import Navbar3 from "../components/Navbar3";
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Building2,
+  Users,
+  Calendar,
+  Stethoscope,
+  ClipboardList,
+  Pill,
+  ReceiptText,
+  UserRound,
+  Hospital,
+  MessageSquare,
+  ShieldCheck,
+  Tag,
+  Truck,
+  Package,
+  Briefcase,
+  FlaskConical,
+  Wrench,
+  ArrowRight,
+  Activity,
+  BarChart3,
+} from "lucide-react";
 
 const features = [
-  { name: "Company", icon: "/icons/Company.png", link: "/CompanyPage" },
-  { name: "User", icon: "/icons/user.png", link: "/UserPage" },
-  { name: "Appointment", icon: "/icons/Appointment.png", link: "/appointment" },
-  { name: "Optometry", icon: "/icons/Optometry.png", link: "/ConsultList" },
+  {
+    name: "Company",
+    icon: Building2,
+    link: "/companies",
+    color: "sky",
+    desc: "Corporate management",
+  },
+  {
+    name: "User",
+    icon: Users,
+    link: "/UserPage",
+    color: "blue",
+    desc: "Staff & roles",
+  },
+  {
+    name: "Appointment",
+    icon: Calendar,
+    link: "/appointment",
+    color: "teal",
+    desc: "Patient scheduling",
+  },
+  {
+    name: "Dental Exam",
+    icon: Stethoscope,
+    link: "/dental-worklist",
+    color: "sky",
+    desc: "Clinical examination",
+  },
   {
     name: "Consultation",
-    icon: "/icons/Consultation.png",
+    icon: ClipboardList,
     link: "/Consultation",
+    color: "indigo",
+    desc: "Doctor's desk",
   },
-  { name: "Pharmacy", icon: "/icons/Pharmacy.png", link: "/pharmacy" },
-  { name: "Opticals", icon: "/icons/Opticals.png", link: "/opticals" },
-  { name: "Bills", icon: "/icons/Bills.png", link: "/bills" },
-  { name: "Patients", icon: "/icons/Patients.png", link: "/patients" },
-  { name: "Doctors", icon: "/icons/Doctors.png", link: "/doctors" },
+  {
+    name: "Pharmacy",
+    icon: Pill,
+    link: "/pharmacy",
+    color: "rose",
+    desc: "Medication & billing",
+  },
+  {
+    name: "Procedures",
+    icon: ClipboardList,
+    link: "/dental-procedures",
+    color: "emerald",
+    desc: "Treatment records",
+  },
+  {
+    name: "Bills",
+    icon: ReceiptText,
+    link: "/bills",
+    color: "amber",
+    desc: "Financial management",
+  },
+  {
+    name: "Patients",
+    icon: UserRound,
+    link: "/patients",
+    color: "blue",
+    desc: "Patient records",
+  },
+  {
+    name: "Doctors",
+    icon: Hospital,
+    link: "/doctors",
+    color: "teal",
+    desc: "Staff management",
+  },
   {
     name: "Counsellor",
-    icon: "/icons/Counsellor-Desk.png",
+    icon: MessageSquare,
     link: "/counsellor-desk",
+    color: "purple",
+    desc: "Patient guidance",
   },
-  { name: "Insurance", icon: "/icons/Insurance.png", link: "/ForMailing" },
-  { name: "Offers", icon: "/icons/OfferIcon.png", link: "/OfferPage" },
-  { name: "Supplier", icon: "/icons/Supplier.png", link: "/SupplierTable" },
-  { name: "Inventory", icon: "/icons/Inventory.png", link: "/InventoryMang" },
-  { name: "Kitpage", icon: "/icons/kit.jpg", link: "/KitPage" },
-  { name: "Medicine", icon: "/icons/Medi.png", link: "/MedicinePage" },
-  { name: "Optical Stock", icon: "/icons/Optical.png", link: "/OpticalPage" },
-  { name: "Surgery", icon: "/icons/Surgery.png", link: "/surgery" },
-  { name: "Analytics", icon: "/icons/Analytics.png", link: "/Analytics" },
-  { name: "Profile", icon: "/icons/Profile.jpg", link: "/profile" },
+  {
+    name: "Insurance",
+    icon: ShieldCheck,
+    link: "/WaitingApprovel",
+    color: "cyan",
+    desc: "Claims processing",
+  },
+  {
+    name: "Offers",
+    icon: Tag,
+    link: "/OfferPage",
+    color: "pink",
+    desc: "Campaign management",
+  },
+  {
+    name: "Supplier",
+    icon: Truck,
+    link: "/SupplierTable",
+    color: "slate",
+    desc: "Vendor relations",
+  },
+  {
+    name: "Inventory",
+    icon: Package,
+    link: "/InventoryMang",
+    color: "gray",
+    desc: "Stock tracking",
+  },
+  {
+    name: "Kit Management",
+    icon: Briefcase,
+    link: "/KitPage",
+    color: "sky",
+    desc: "Surgical kits",
+  },
+  {
+    name: "Medicines",
+    icon: FlaskConical,
+    link: "/MedicinePage",
+    color: "red",
+    desc: "Pharmaceutical stock",
+  },
+  {
+    name: "Lab Stock",
+    icon: Wrench,
+    link: "/ProceduresPage",
+    color: "stone",
+    desc: "Equipment & tools",
+  },
+  {
+    name: "Surgery",
+    icon: Activity,
+    link: "/surgery",
+    color: "rose",
+    desc: "Surgical management",
+  },
+  {
+    name: "Analytics",
+    icon: BarChart3,
+    link: "/analytics",
+    color: "indigo",
+    desc: "Performance insights",
+  },
 ];
 
 const roleFeatures = {
@@ -39,91 +172,134 @@ const roleFeatures = {
     "User",
     "Appointment",
     "Consultation",
-    "Optometry",
+    "Dental Exam",
     "Patients",
     "Doctors",
     "Pharmacy",
     "Bills",
-    "Opticals",
+    "Procedures",
     "Insurance",
     "Counsellor",
     "Supplier",
     "Inventory",
-    "Analytics",
     "Offers",
-    "Profile",
-    "Kitpage",
-    "Medicine",
-    "Optical Stock",
+    "Kit Management",
+    "Medicines",
+    "Lab Stock",
     "Surgery",
+    "Analytics",
   ],
   admin: [
+    "Company",
     "User",
     "Appointment",
     "Consultation",
-    "Optometry",
+    "Dental Exam",
     "Patients",
     "Doctors",
     "Pharmacy",
     "Bills",
-    "Opticals",
+    "Procedures",
     "Insurance",
     "Counsellor",
     "Supplier",
     "Inventory",
-    "Analytics",
     "Offers",
-    "Profile",
-    "Kitpage",
-    "Medicine",
-    "Optical Stock",
+    "Kit Management",
+    "Medicines",
+    "Lab Stock",
     "Surgery",
+    "Analytics",
   ],
   doctor: [
     "Appointment",
     "Consultation",
-    "Optometry",
+    "Dental Exam",
     "Patients",
-    "Profile",
-    "Kitpage",
+    "Kit Management",
   ],
-  optometrist: ["Optometry", "Profile"],
-  receptionist: ["Appointment", "Bills", "Patients", "Profile"],
-  pharmacist: ["Pharmacy", "Profile", "Kitpage", "Medicine"],
-  optician: ["Opticals", "Profile", "Optical"],
-  counsellor: ["Counsellor", "Profile"],
-  accountant: ["Bills", "Analytics", "Insurance", "Profile"],
+  optometrist: ["Dental Exam"],
+  receptionist: ["Appointment", "Bills", "Patients"],
+  pharmacist: ["Pharmacy", "Kit Management", "Medicines"],
+  optician: ["Procedures", "Lab Stock"],
+  counsellor: ["Counsellor"],
+  accountant: ["Bills", "Insurance"],
 };
 
-// Your Hero component comes after this
 export default function Hero() {
-  const role = localStorage.getItem("role");
+  const navigate = useNavigate();
+  const role = localStorage.getItem("role") || "super_admin";
+
   const visibleFeatures = features.filter((f) =>
     roleFeatures[role]?.includes(f.name),
   );
 
   return (
-    <div>
-      <Navbar3 />
-      <main className="responsive-container mt-6 sm:mt-10 md:mt-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
-          {visibleFeatures.map((item, index) => (
-            <Link to={item.link} key={index} className="group">
-              <div className="flex flex-col items-center justify-center p-4 sm:p-6 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 mb-3 sm:mb-4 bg-gray-50 rounded-xl p-2 group-hover:bg-blue-50 transition-colors duration-300">
-                  <img
-                    src={item.icon}
-                    alt={item.name}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <p className="text-sm sm:text-base md:text-lg font-medium font-poppins text-gray-700 text-center group-hover:text-blue-600 transition-colors">
-                  {item.name}
-                </p>
-              </div>
-            </Link>
-          ))}
+    <div className="min-h-screen bg-[#f0f7ff]">
+      <main className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Module Header */}
+        <div className="mb-10 px-2 text-center md:text-left">
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
+            <div className="w-2 h-8 bg-sky-600 rounded-full" />
+            Clinical Management Suite
+          </h1>
+          <p className="text-slate-500 font-medium mt-1 ml-5">
+            Select a module to manage healthcare operations
+          </p>
         </div>
+
+        {/* Action Modules Grid - Blueprint inspired */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+          {visibleFeatures.map((feature, idx) => {
+            const Icon = feature.icon;
+            return (
+              <div
+                key={idx}
+                onClick={() => navigate(feature.link)}
+                className="group relative bg-[#eef6ff] p-6 rounded-[2rem] border border-blue-100 shadow-sm hover:shadow-2xl hover:shadow-sky-200/50 hover:-translate-y-1.5 hover:bg-white hover:border-sky-300 transition-all duration-300 cursor-pointer overflow-hidden"
+              >
+                <div
+                  className={`w-12 h-12 rounded-2xl mb-5 flex items-center justify-center transition-all bg-white text-sky-600 group-hover:bg-sky-600 group-hover:text-white shadow-sm shadow-blue-100`}
+                >
+                  <Icon className="w-6 h-6" />
+                </div>
+
+                <div className="relative z-10 transition-transform group-hover:translate-x-1 duration-300">
+                  <h3 className="text-base font-bold text-slate-800 mb-1.5 transition-colors group-hover:text-sky-700">
+                    {feature.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 font-medium leading-relaxed line-clamp-2">
+                    {feature.desc}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex items-center gap-2 text-sky-600 font-bold text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 translate-x-[-10px] group-hover:translate-x-0 transition-all duration-300">
+                  Access <ArrowRight className="w-4 h-4" />
+                </div>
+
+                {/* Subtle Grid Background Pattern for standard clinical look */}
+                <div
+                  className="absolute inset-0 opacity-[0.03] group-hover:opacity-[0.05] pointer-events-none transition-opacity"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(#0ea5e9 1px, transparent 1px)",
+                    backgroundSize: "16px 16px",
+                  }}
+                />
+
+                <div
+                  className={`absolute -right-4 -bottom-4 w-20 h-20 bg-sky-200/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                />
+              </div>
+            );
+          })}
+        </section>
+
+        <footer className="mt-20 py-10 border-t border-blue-100 text-center">
+          <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.4em]">
+            HospEase Professional Healthcare • Blueprint Edition
+          </p>
+        </footer>
       </main>
     </div>
   );

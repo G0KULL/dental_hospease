@@ -37,13 +37,18 @@ const AddCompany = () => {
     getFullUrl(existingCompany?.logo),
   );
   const [errors, setErrors] = useState({});
+  const [users, setUsers] = useState([]);
 
   const isEdit = !!existingCompany && !viewOnly;
 
   const { id } = useParams();
   useEffect(() => {
     if (id) {
-      fetch(`${API_BASE}/companies/${id}`)
+      fetch(`${API_BASE}/companies/${id}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      })
         .then((res) => res.json())
         .then((data) => {
           setFormData(data);
@@ -62,6 +67,22 @@ const AddCompany = () => {
       }
     }
   }, [existingCompany]);
+
+  // Fetch users for admin dropdown
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    fetch(`${API_BASE}/users/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          // Filter for admins or superadmins if needed, for now just show all
+          setUsers(data);
+        }
+      })
+      .catch((err) => console.error("Error fetching users:", err));
+  }, [API_BASE]);
 
   // Handle input changes
   const handleChange = (e) => {
@@ -112,7 +133,7 @@ const AddCompany = () => {
 
     if (!formData.name) newErrors.name = "Company name is required";
 
-    if(formData.email) {
+    if (formData.email) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
         newErrors.email = "Invalid email address";
       }
@@ -221,7 +242,7 @@ const AddCompany = () => {
         title: "Success",
         text: existingCompany ? "✅Company updated!" : "Company created!",
       });
-      navigate("/CompanyPage");
+      navigate("/companies");
     } catch (err) {
       console.error(err);
       Swal.fire("Error", "Failed to submit form", "error");
@@ -373,16 +394,18 @@ const AddCompany = () => {
           <div>
             <label className="block text-gray-600 mb-1">Admin*</label>
             <select
-              disabled
               name="admin"
               value={formData.admin}
               onChange={handleChange}
+              readOnly={viewOnly}
               className="w-full border p-3 rounded-lg focus:ring-2 focus:ring-[#7E4363] outline-none"
             >
               <option value="">Select Admin</option>
-              <option value="John Doe">John Doe</option>
-              <option value="Sarah Lee">Sarah Lee</option>
-              <option value="Amit Kumar">Amit Kumar</option>
+              {users.map((u) => (
+                <option key={u.id} value={u.name}>
+                  {u.name}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -431,7 +454,7 @@ const AddCompany = () => {
           <div className="flex justify-end mt-6 space-x-4">
             <button
               type="button"
-              onClick={() => navigate("/CompanyPage")}
+              onClick={() => navigate("/companies")}
               className="px-8 py-2.5 bg-[#7E4363] text-white rounded-lg transition hover:bg-[#6a3553] shadow-md font-semibold"
             >
               CANCEL

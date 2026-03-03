@@ -45,11 +45,43 @@ const Company = () => {
   };
 
   const handleView = (company) => {
-    navigate("/AddCompany", { state: { company, viewOnly: true } });
+    navigate("/add-company", { state: { company, viewOnly: true } });
   };
 
   const handleEdit = (company) =>
-    navigate("/AddCompany", { state: { company } });
+    navigate("/add-company", { state: { company } });
+
+  const handleDelete = async (id) => {
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "This will permanently delete the company.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch(`${API_BASE}/companies/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!res.ok) throw new Error("Failed to delete company");
+
+      Swal.fire("Deleted!", "Company has been deleted.", "success");
+      fetchCompanies(); // Refresh list
+    } catch (err) {
+      console.error(err);
+      Swal.fire("Error", "Failed to delete company", "error");
+    }
+  };
 
   const toggleActive = async (company) => {
     const newStatus = company.status === "ACTIVE" ? "INACTIVE" : "ACTIVE";
@@ -62,7 +94,10 @@ const Company = () => {
     try {
       const res = await fetch(`${API_BASE}/companies/${company.id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
         body: JSON.stringify({ ...company, status: newStatus }),
       });
 
@@ -118,7 +153,7 @@ const Company = () => {
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold text-gray-800">Companies</h1>
           <button
-            onClick={() => navigate("/AddCompany")}
+            onClick={() => navigate("/add-company")}
             className="bg-[#7E4363] text-white text-xl px-4 py-4 rounded-lg hover:bg-[#9b5778]"
           >
             + Add Company
@@ -191,6 +226,13 @@ const Company = () => {
                           title="Edit"
                         >
                           <FaEdit size={18} />
+                        </button>
+                        <button
+                          className="text-red-600 hover:text-red-800 transition-colors"
+                          onClick={() => handleDelete(c.id)}
+                          title="Delete"
+                        >
+                          <FaTrashAlt size={18} />
                         </button>
                       </div>
                     </td>

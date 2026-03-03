@@ -4,7 +4,7 @@ import { FaEdit, FaTrashAlt, FaEye } from "react-icons/fa";
 import Navbar2 from "../../components/Navbar2";
 import Swal from "sweetalert2";
 
-const Company = () => {
+const UserManagement = () => {
   const API_BASE = import.meta.env.VITE_API_BASE;
   const navigate = useNavigate();
   const [users, setUsers] = useState([]);
@@ -382,4 +382,4 @@ const Company = () => {
   );
 };
 
-export default Company;
+export default UserManagement;

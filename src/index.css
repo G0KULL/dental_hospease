@@ -2,13 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --primary: #0f172a;
+  --primary-hover: #1e293b;
+  --accent: #0ea5e9; /* Professional Sky Blue */
+  --accent-hover: #0284c7;
+  --clinical: #0d9488; /* Standard Healthcare Teal */
+  --bg-clinical: #f0f7ff; /* Standard Medical Blue Tint */
+  --border-blue: #e0e7ff;
+  --text-main: #334155;
+}
+
 @font-face {
   font-family: "Kinghood";
   src: url("/fonts/kinghood.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
-  font-size: 40px;
-  line-height: normal;
 }
 
 @font-face {
@@ -18,33 +27,40 @@
   font-style: normal;
 }
 
-.font-kinghood {
-  font-family: "Kinghood", sans-serif;
+body {
+  @apply bg-[#f0f7ff] text-slate-800 antialiased font-poppins;
 }
 
-.font-poppin {
-  font-family: "Poppin", sans-serif;
+.font-kinghood {
+  font-family: "Kinghood", sans-serif;
 }
 
 @layer components {
   .responsive-container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+
+  .clinical-card {
+    @apply bg-white border border-[#e0e7ff] rounded-[2rem] shadow-sm shadow-blue-100/50;
+  }
 }
 
-/* Custom scrollbar for better look on all devices */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100;
+  @apply bg-blue-50;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-400 rounded-full hover:bg-gray-500;
+  @apply bg-blue-200 rounded-full hover:bg-blue-300 transition-colors;
 }
 
-/* Base typography improvements */
-body {
-  @apply text-gray-900 antialiased;
+/* Base typography */
+h1,
+h2,
+h3,
+h4 {
+  @apply text-slate-900 font-bold tracking-tight;
 }

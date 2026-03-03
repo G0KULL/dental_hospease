@@ -58,7 +58,7 @@ import AddOffer from "./pages/Offers/AddOffer";
 import SigninPage from "./pages/Signin";
 
 //---Optometry----
-import Optometry from "./pages/Optometry/optometry";
+import DentalExamination from "./pages/Optometry/DentalExamination";
 import Dialated from "./pages/Optometry/Dialated";
 import Keratometry from "./pages/Optometry/Keratometry";
 import Pachymetry from "./pages/Optometry/Pachymetry";
@@ -88,7 +88,7 @@ import OtCounselling from "./pages/Consultation/OtCounselling";
 import PrescribeMedi from "./pages/Consultation/PrescribeMedi";
 import Draw from "./pages/Consultation/Draw";
 
-import ConsultList from "./pages/OptoConsultation/ConsultList";
+import DentalWorklist from "./pages/DentalConsultation/ConsultList";
 
 //----Kit-----
 import KitPage from "./pages/Kit/KitPage";
@@ -113,34 +113,14 @@ import AddSurgeryPage from "./pages/Surgery/AddSurgeryPage";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("token");
-  return token ? children : <Navigate to="/" />;
+  return token ? children : <Navigate to="/signin" />;
 };
 
 function App() {
   const location = useLocation();
 
   /* Navbar hide ONLY for exact pages */
-  const hideNavbarRoutes = [
-    "/KitPage",
-    "/doctors",
-    "/MedicinePage",
-    "/SupplierTable",
-    "/CompanyPage",
-    "/UserPage",
-    // "/patients",
-    "/InventoryMang",
-    "/",
-    "/OpticalPage",
-    "/surgery",
-    "/OfferPage",
-    "/home",
-    "/Reading",
-    "/reading",
-    "/CaseHistory",
-    "/Draw",
-    "/ExaminationDoc",
-    "/examinationDoc",
-  ];
+  const hideNavbarRoutes = ["/", "/signin"];
 
   const hideNavbar = hideNavbarRoutes.some((route) => {
     const normalizedPath = location.pathname.replace(/\/$/, "").toLowerCase();
@@ -154,9 +134,18 @@ function App() {
 
       {/* Routes */}
       <Routes>
-        <Route path="/" element={<SigninPage />} />
+        <Route
+          path="/"
+          element={
+            localStorage.getItem("token") ? (
+              <Navigate to="/home" />
+            ) : (
+              <SigninPage />
+            )
+          }
+        />
+        <Route path="/signin" element={<SigninPage />} />
 
-        {/* Protected routes: wrap with ProtectedRoute so direct URL access requires auth */}
         <Route
           path="/home"
           element={
@@ -166,10 +155,10 @@ function App() {
           }
         />
         <Route
-          path="/optometry/:id"
+          path="/dental-exam/:id"
           element={
             <ProtectedRoute>
-              <Optometry />
+              <DentalExamination />
             </ProtectedRoute>
           }
         />
@@ -238,10 +227,10 @@ function App() {
           }
         />
         <Route
-          path="/ConsultList"
+          path="/dental-worklist"
           element={
             <ProtectedRoute>
-              <ConsultList />
+              <DentalWorklist />
             </ProtectedRoute>
           }
         />
@@ -358,7 +347,7 @@ function App() {
           }
         />
         <Route
-          path="/opticals"
+          path="/dental-procedures"
           element={
             <ProtectedRoute>
               <OpticalsPage />
@@ -550,7 +539,7 @@ function App() {
           }
         />
         <Route
-          path="/CompanyPage"
+          path="/companies"
           element={
             <ProtectedRoute>
               <Company />
@@ -558,7 +547,7 @@ function App() {
           }
         />
         <Route
-          path="/AddCompany"
+          path="/add-company"
           element={
             <ProtectedRoute>
               <AddCompany />
@@ -642,7 +631,7 @@ function App() {
         />
 
         <Route
-          path="/AddOpticals"
+          path="/AddProcedures"
           element={
             <ProtectedRoute>
               <AddOpticals />
@@ -650,7 +639,7 @@ function App() {
           }
         />
         <Route
-          path="/OpticalPage"
+          path="/ProceduresPage"
           element={
             <ProtectedRoute>
               <OpticalPage />
